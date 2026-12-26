@@ -1,0 +1,22 @@
+[project]
+name = "linux-system-monitor"
+description = "A real-time Linux system monitoring tool"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependences = ["rich"]
+
+[project.scripts]
+lsmon = "linux_system_monitor.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+
