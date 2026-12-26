@@ -1,9 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "linux-system-monitor"
 description = "A real-time Linux system monitoring tool"
 version = "0.1.0"
+readme = "README.md"
+license = "MIT"
+license-file = ["LICENSE"]
+authors = [
+	{name = "Sofyan Tarawneh"}
+	{ email = "sofyan.tarawneh.dev@gmail.com"}
+]
 requires-python = ">=3.10"
-dependences = ["rich", "textual"]
+dependencies = [
+	"rich", 
+	"textual"
+]
+
+[project.urls]
+Homepage = "https://github.com/skt-100/linux-system-monitor"
+Repository = "https://github.com/skt-100/linux-system-monitor"
 
 [project.scripts]
 lsmon = "linux_system_monitor.__main__:main"
