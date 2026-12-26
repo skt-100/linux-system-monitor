@@ -39,7 +39,27 @@ SYS_CPU = SYS_ROOT / "devices" / "system" / "cpu"
 # Operating System
 ETC_OS_RELEASE = ETC_ROOT / "os-release"
 
+# Monitoring Settings
+DEFAULT_REFRESH_INTERVAL = 1.0
+DEFAULT_ANIMATION_INTERVAL = 0.1
+DEFAULT_HISTORY_DURATION = 60
 
+# Process Settings
+DEFAULT_MAX_PROCESSES = 5
+DEFAULT_PROCESS_SORT = "cpu"
+DEFAULT_SORT_DESCENDING = True
+
+# Device Selection
+DEFAULT_DISK = None
+DEFAULT_NETWORK_INTERFACE = None
+
+# Interface Settings
+DEFAULT_SCREEN = "overview"
+DEFAULT_ANIMATIONS_ENABLED = True
+
+# Terminal Dimensions
+MIN_TERMINAL_WIDTH = 80
+MIN_TERMINAL_HEIGHT = 24
 
 if __name__ == "__main__":
     print("========== SYSTEM PATHS ==========")
