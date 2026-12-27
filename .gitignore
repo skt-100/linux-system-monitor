@@ -20,7 +20,9 @@ coverage.json
 coverage.lcov
 
 # Build Artifacts
+build/
 dist/
+*.egg-info/
 
 # Generated Packages
 *.whl
