@@ -1,5 +1,5 @@
-from pathlib import Path
 from math import isfinite
+from pathlib import Path
 
 # Root Directories
 PROC_ROOT = Path("/proc")
@@ -115,16 +115,16 @@ def validate_animation_interval(value: float) -> float:
 
     return float(value)
 
-def validate_history_duration(value: float) -> float: 
-    if isinstance(value, bool) or not isinstance(value, (int, float)): 
-        raise TypeError("History duration must be an integer")
+def validate_history_duration(value: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError("History duration must be an integer.")
 
-    if value <= 0: 
-        raise TypeError("History duration must be greater than zero.")
+    if value <= 0:
+        raise ValueError("History duration must be greater than zero.")
 
     return value
 
-def validate_thresholds(warning: float, critical: float,maximum: float | None = 100.0) -> tuple[float, float]:
+def validate_thresholds(warning: float, critical: float, maximum: float | None = 100.0) -> tuple[float, float]:
 
     values = (warning, critical)
 
