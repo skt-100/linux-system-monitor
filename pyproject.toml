@@ -8,9 +8,9 @@ description = "A real-time Linux system monitoring tool"
 version = "0.1.0"
 readme = "README.md"
 license = "MIT"
-license-file = ["LICENSE"]
+license-files = ["LICENSE"]
 authors = [
-	{name = "Sofyan Tarawneh"}
+	{name = "Sofyan Tarawneh"},
 	{ email = "sofyan.tarawneh.dev@gmail.com"}
 ]
 requires-python = ">=3.10"

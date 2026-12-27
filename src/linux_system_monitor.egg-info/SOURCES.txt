@@ -1,3 +1,4 @@
+LICENSE
 README.md
 pyproject.toml
 src/linux_system_monitor/__init__.py
