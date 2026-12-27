@@ -1,6 +1,0 @@
-rich
-textual
-
-[dev]
-pytest
-ruff

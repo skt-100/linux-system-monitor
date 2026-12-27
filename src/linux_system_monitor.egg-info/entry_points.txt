@@ -1,2 +1,0 @@
-[console_scripts]
-lsmon = linux_system_monitor.__main__:main
