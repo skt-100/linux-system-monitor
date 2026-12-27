@@ -1,0 +1,37 @@
+# Virtual Environment
+.venv/
+
+# Python Cache Files
+__pycache__/
+*.py[co]
+
+# Testing Cache Files
+.pytest_cache/
+
+# Ruff Cache Files
+.ruff_cache/
+
+# Coverage Reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+coverage.lcov
+
+# Build Artifacts
+dist/
+
+# Generated Packages
+*.whl
+*.egg
+*.tar.gz
+
+# IDE and Editor Configuration
+.vscode/
+
+# Local Monitoring Recordings
+/recordings/
+/logs/
+/snapshots/
+/exports/
