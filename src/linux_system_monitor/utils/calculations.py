@@ -19,6 +19,9 @@ def calculate_elapsed_time(
     if previous is None or current is None:
         return None
 
+    if not isfinite(previous) or not isfinite(current):
+        return None
+
     if current < previous:
         return None
 
@@ -98,26 +101,3 @@ def clamp(
         return None
 
     return max(minimum, min(value, maximum))
-
-
-if __name__ == "__main__":
-    # Normal counters
-    assert calculate_delta(100, 500) == 400
-    assert calculate_delta(500, 500) == 0
-
-    # Counter resets
-    assert calculate_delta(500, 100) is None
-    assert calculate_delta(1000, 0) is None
-
-    # Counter wraparound
-    assert calculate_delta(4294967295, 10) is None
-
-    # Rate after reset
-    assert calculate_rate(500, 100, 1.0) is None
-    assert calculate_rate(1000, 0, 2.0) is None
-
-    # Recovery after reset
-    assert calculate_delta(0, 250) == 250
-    assert calculate_rate(100, 400, 1.0) == 300.0
-
-    print("All counter reset tests passed!")

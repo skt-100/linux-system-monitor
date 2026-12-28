@@ -97,14 +97,16 @@ MIN_ALERT_DURATION = 6
 # Alert Recovery Settings
 ALERT_RECOVERY_FACTOR = 0.9
 
-def validate_refresh_interval(value: float) -> float: 
-    if isinstance(value, bool) or not isinstance(value, (int, float)): 
+
+def validate_refresh_interval(value: float) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError("Refresh interval must be a number")
 
-    if not isfinite(value) or value <= 0: 
+    if not isfinite(value) or value <= 0:
         raise ValueError("Refresh interval must be finite and greater than zero.")
 
     return float(value)
+
 
 def validate_animation_interval(value: float) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -115,6 +117,7 @@ def validate_animation_interval(value: float) -> float:
 
     return float(value)
 
+
 def validate_history_duration(value: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError("History duration must be an integer.")
@@ -124,7 +127,10 @@ def validate_history_duration(value: int) -> int:
 
     return value
 
-def validate_thresholds(warning: float, critical: float, maximum: float | None = 100.0) -> tuple[float, float]:
+
+def validate_thresholds(
+    warning: float, critical: float, maximum: float | None = 100.0
+) -> tuple[float, float]:
 
     values = (warning, critical)
 
@@ -146,6 +152,7 @@ def validate_thresholds(warning: float, critical: float, maximum: float | None =
 
     return float(warning), float(critical)
 
+
 def validate_max_processes(value: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError("Maximum process count must be an integer.")
@@ -155,39 +162,50 @@ def validate_max_processes(value: int) -> int:
 
     return value
 
+
 def get_validated_settings() -> dict[str, object]:
     settings = {
         # Monitoring Settings
         "refresh_interval": validate_refresh_interval(DEFAULT_REFRESH_INTERVAL),
         "animation_interval": validate_animation_interval(DEFAULT_ANIMATION_INTERVAL),
         "history_duration": validate_history_duration(DEFAULT_HISTORY_DURATION),
-
         # Process Settings
         "max_processes": validate_max_processes(DEFAULT_MAX_PROCESSES),
         "process_sort": DEFAULT_PROCESS_SORT,
         "sort_descending": DEFAULT_SORT_DESCENDING,
-
         # Device Selection
         "disk": DEFAULT_DISK,
         "network_interface": DEFAULT_NETWORK_INTERFACE,
-
         # Interface Settings
         "screen": DEFAULT_SCREEN,
         "animations_enabled": DEFAULT_ANIMATIONS_ENABLED,
-
         # Terminal Dimensions
         "min_terminal_width": MIN_TERMINAL_WIDTH,
         "min_terminal_height": MIN_TERMINAL_HEIGHT,
-
         # Monitoring Thresholds
-        "cpu_thresholds": validate_thresholds(CPU_WARNING_THRESHOLD, CPU_CRITICAL_THRESHOLD),
-        "cpu_temp_thresholds": validate_thresholds(CPU_TEMP_WARNING_THRESHOLD, CPU_TEMP_CRITICAL_THRESHOLD, maximum=None),
-        "memory_thresholds": validate_thresholds(MEMORY_WARNING_THRESHOLD, MEMORY_CRITICAL_THRESHOLD),
-        "swap_thresholds": validate_thresholds(SWAP_WARNING_THRESHOLD, SWAP_CRITICAL_THRESHOLD),
-        "disk_capacity_thresholds": validate_thresholds(DISK_CAPACITY_WARNING_THRESHOLD, DISK_CAPACITY_CRITICAL_THRESHOLD),
-        "disk_latency_thresholds": validate_thresholds(DISK_LATENCY_WARNING_THRESHOLD, DISK_LATENCY_CRITICAL_THRESHOLD, maximum=None),
-        "network_error_thresholds": validate_thresholds(NETWORK_ERROR_WARNING_THRESHOLD, NETWORK_ERROR_CRITICAL_THRESHOLD),
-
+        "cpu_thresholds": validate_thresholds(
+            CPU_WARNING_THRESHOLD, CPU_CRITICAL_THRESHOLD
+        ),
+        "cpu_temp_thresholds": validate_thresholds(
+            CPU_TEMP_WARNING_THRESHOLD, CPU_TEMP_CRITICAL_THRESHOLD, maximum=None
+        ),
+        "memory_thresholds": validate_thresholds(
+            MEMORY_WARNING_THRESHOLD, MEMORY_CRITICAL_THRESHOLD
+        ),
+        "swap_thresholds": validate_thresholds(
+            SWAP_WARNING_THRESHOLD, SWAP_CRITICAL_THRESHOLD
+        ),
+        "disk_capacity_thresholds": validate_thresholds(
+            DISK_CAPACITY_WARNING_THRESHOLD, DISK_CAPACITY_CRITICAL_THRESHOLD
+        ),
+        "disk_latency_thresholds": validate_thresholds(
+            DISK_LATENCY_WARNING_THRESHOLD,
+            DISK_LATENCY_CRITICAL_THRESHOLD,
+            maximum=None,
+        ),
+        "network_error_thresholds": validate_thresholds(
+            NETWORK_ERROR_WARNING_THRESHOLD, NETWORK_ERROR_CRITICAL_THRESHOLD
+        ),
         # Alert Settings
         "min_alert_duration": MIN_ALERT_DURATION,
         "alert_recovery_factor": ALERT_RECOVERY_FACTOR,
@@ -195,9 +213,10 @@ def get_validated_settings() -> dict[str, object]:
 
     return settings
 
+
 if __name__ == "__main__":
     print("========== SYSTEM PATHS ==========")
 
     for name, path in list(globals().items()):
         if isinstance(path, Path):
-            print(f"{name:<25} {str(path):<30} {path.exists()}")
+            print(f"{name:<25} {path!s:<30} {path.exists()}")
