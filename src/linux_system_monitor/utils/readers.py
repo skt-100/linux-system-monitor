@@ -4,14 +4,19 @@ from pathlib import Path
 from typing import TextIO
 
 # Unavailable System Resource Errors
-RESOURCE_UNAVAILABLE_ERRORS = frozenset({errno.ENOENT, errno.ESRCH, errno.ENODEV, errno.ENXIO})
+RESOURCE_UNAVAILABLE_ERRORS = frozenset(
+    {errno.ENOENT, errno.ESRCH, errno.ENODEV, errno.ENXIO}
+)
+
 
 def _normalize_path(path: str | Path) -> Path:
     return Path(path)
 
+
 def _open_file(path: str | Path) -> TextIO:
     path = _normalize_path(path)
     return path.open("r", encoding="utf-8")
+
 
 def read_file(path: str | Path) -> str | None:
     try:
@@ -23,6 +28,7 @@ def read_file(path: str | Path) -> str | None:
         if error.errno in RESOURCE_UNAVAILABLE_ERRORS:
             return None
         raise
+
 
 def read_lines(path: str | Path) -> list[str] | None:
     content = read_file(path)
@@ -56,6 +62,7 @@ def read_number(path: str | Path) -> int | float | None:
 
     return value if isfinite(value) else None
 
+
 def read_key_values(path: str | Path, separator: str = ":") -> dict[str, str] | None:
     if not separator:
         raise ValueError("Separator must not be empty.")
@@ -82,6 +89,7 @@ def read_key_values(path: str | Path, separator: str = ":") -> dict[str, str] | 
 
     return data
 
+
 def list_directory(path: str | Path) -> list[Path] | None:
     path = _normalize_path(path)
 
@@ -94,19 +102,6 @@ def list_directory(path: str | Path) -> list[Path] | None:
             return None
         raise
 
+
 if __name__ == "__main__":
-    print("========== VALID RESOURCES ==========")
-
-    print(read_file("/proc/uptime"))
-    print((read_lines("/proc/meminfo") or [])[:3])
-    print(read_number("/sys/class/net/lo/mtu"))
-    print(read_key_values("/proc/meminfo"))
-    print(list_directory("/sys/class/net"))
-
-    print("========== INVALID RESOURCES ==========")
-
-    print(read_file("/proc/not_found"))
-    print(read_lines("/proc/not_found"))
-    print(read_number("/proc/not_found"))
-    print(read_key_values("/proc/not_found"))
-    print(list_directory("/sys/not_found"))
+    pass
