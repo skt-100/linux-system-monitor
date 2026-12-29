@@ -98,6 +98,10 @@ MIN_ALERT_DURATION = 6
 ALERT_RECOVERY_FACTOR = 0.9
 
 
+def get_cpufreq_path(cpu_id: int) -> Path:
+    return SYS_CPU / f"cpu{cpu_id}" / "cpufreq"
+
+
 def validate_refresh_interval(value: float) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError("Refresh interval must be a number")
